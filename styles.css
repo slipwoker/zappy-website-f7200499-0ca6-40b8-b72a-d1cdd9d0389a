@@ -13537,6 +13537,10 @@ div[id*="mic-access-tool-box"] button[class*="reset"] * {
 body {
   background: #FDF6F9;
 }
+
+body {
+  background: #FDF6F9 !important;
+}
 /* mobile-submenu-overflow-fix */
 @media (max-width: 768px) {
   .navbar .sub-menu.mobile-expanded,
