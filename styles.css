@@ -13525,6 +13525,18 @@ div[id*="mic-access-tool-box"] button[class*="reset"] * {
 ._access-icon {
   display: flex !important;
 }
+
+.products-section {
+  background: #FDF6F9 !important;
+}
+
+.products-section h1#products-page-title {
+  color: var(--background-color) !important;
+}
+
+body {
+  background: #FDF6F9;
+}
 /* mobile-submenu-overflow-fix */
 @media (max-width: 768px) {
   .navbar .sub-menu.mobile-expanded,
