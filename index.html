@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="index, follow">
+    <title>גלי פרחים שלא דועכים לעולם — flowers that last forever</title>
+    <meta name="description" content="פרחים אמיתיים שנשארים יפים לנצח — ללא השקיה, ללא דהייה. קולקציית פרחים משומרים ומלאכותיים פרימיום שמביאה יופי נצחי לכל בית ואירוע. גלי את הקסם עכשיו.">
+    <meta name="keywords" content="real flowers that last forever, פרחים שנשארים לנצח, פרחים משומרים, forever lasting flowers, פרחים מלאכותיים פרימיום">
+    
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512x512.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <!-- Zappy Analytics -->
+<script>
+(function() {
+  'use strict';
+  
+  // Configuration
+  var config = {
+    websiteId: 'f7200499-0ca6-40b8-b72a-d1cdd9d0389a',
+    apiUrl: 'https://api.zappy5.com/api/analytics/track',
+    sessionDuration: 30 * 60 * 1000, // 30 minutes
+    visitorDuration: 30 * 24 * 60 * 60 * 1000, // 30 days
+    trackPageViews: true,
+    trackClicks: true,
+    trackFormSubmissions: true
+  };
+  
+  // Generate or retrieve persistent visitor ID (30 days)
+  function getVisitorId() {
+    var visitorKey = 'zappy_visitor_' + config.websiteId;
+    var visitor = null;
+    
+    try {
+      visitor = localStorage.getItem(visitorKey);
+      if (visitor) {
+        var visitorData = JSON.parse(visitor);
+        var now = Date.now();
+        
+        // Check if visitor ID is still valid (30 days)
+        if (now - visitorData.created < config.visitorDuration) {
+          // Update last seen timestamp
+          visitorData.lastSeen = now;
+          localStorage.setItem(visitorKey, JSON.stringify(visitorData));
+          return visitorData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: LocalStorage not available');
+    }
+    
+    // Generate new visitor ID
+    var newVisitorId = 'zv_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      localStorage.setItem(visitorKey, JSON.stringify({
+        id: newVisitorId,
+        created: Date.now(),
+        lastSeen: Date.now()
+      }));
+    } catch (e) {
+      // Continue without local storage
+    }
+    
+    return newVisitorId;
+  }
+  
+  // Generate or retrieve session ID (30 minutes)
+  function getSessionId() {
+    var sessionKey = 'zappy_session_' + config.websiteId;
+    var session = null;
+    
+    try {
+      session = sessionStorage.getItem(sessionKey);
+      if (session) {
+        var sessionData = JSON.parse(session);
+        var now = Date.now();
+        
+        // Check if session is still valid
+        if (now - sessionData.timestamp < config.sessionDuration) {
+          // Update timestamp
+          sessionData.timestamp = now;
+          sessionStorage.setItem(sessionKey, JSON.stringify(sessionData));
+          return sessionData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: SessionStorage not available');
+    }
+    
+    // Generate new session ID
+    var newSessionId = 'zs_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      sessionStorage.setItem(sessionKey, JSON.stringify({
+        id: newSessionId,
+        timestamp: Date.now()
+      }));
+    } catch (e) {
+      // Continue without session storage
+    }
+    
+    return newSessionId;
+  }
+  
+  var visitorId = getVisitorId();
+  var sessionId = getSessionId();
+  
+  // Track an event
+  function trackEvent(eventType, data) {
+    data = data || {};
+    
+    var eventData = {
+      website_id: config.websiteId,
+      event_type: eventType,
+      page_path: window.location.pathname,
+      referrer: document.referrer || 'direct',
+      visitor_id: visitorId,
+      session_id: sessionId,
+      metadata: data
+    };
+    
+    // Use sendBeacon if available (better for page unload events)
+    if (navigator.sendBeacon) {
+      var blob = new Blob([JSON.stringify(eventData)], { type: 'application/json' });
+      navigator.sendBeacon(config.apiUrl, blob);
+    } else {
+      // Fallback to fetch
+      fetch(config.apiUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(eventData),
+        keepalive: true
+      }).catch(function(error) {
+        console.warn('Zappy Analytics: Failed to track event', error);
+      });
+    }
+  }
+  
+  // Track page view
+  if (config.trackPageViews) {
+    trackEvent('pageview', {
+      title: document.title,
+      url: window.location.href
+    });
+  }
+  
+  // Track clicks on important elements
+  if (config.trackClicks) {
+    document.addEventListener('click', function(e) {
+      var target = e.target;
+      
+      // Track button clicks (counted as actions)
+      if (target.tagName === 'BUTTON' || target.closest('button')) {
+        var button = target.tagName === 'BUTTON' ? target : target.closest('button');
+        trackEvent('click', {
+          element: 'button',
+          text: button.textContent.trim().substring(0, 100),
+          id: button.id || null,
+          class: button.className || null
+        });
+      }
+      
+      // Track link clicks (navigation - not counted as actions)
+      else if (target.tagName === 'A' || target.closest('a')) {
+        var link = target.tagName === 'A' ? target : target.closest('a');
+        trackEvent('navigation', {
+          element: 'link',
+          text: link.textContent.trim().substring(0, 100),
+          href: link.href,
+          external: link.hostname !== window.location.hostname
+        });
+      }
+    }, true);
+  }
+  
+  // Track form submissions
+  if (config.trackFormSubmissions) {
+    document.addEventListener('submit', function(e) {
+      var form = e.target;
+      
+      trackEvent('form_submit', {
+        form_id: form.id || null,
+        form_name: form.name || null,
+        form_action: form.action || null,
+        form_method: form.method || 'GET'
+      });
+    }, true);
+  }
+  
+  // Track time on page (send on page unload)
+  var pageLoadTime = Date.now();
+  
+  window.addEventListener('beforeunload', function() {
+    var timeOnPage = Math.floor((Date.now() - pageLoadTime) / 1000); // in seconds
+    
+    trackEvent('page_unload', {
+      time_on_page: timeOnPage,
+      page_path: window.location.pathname
+    });
+  });
+  
+  // Expose tracking function globally for custom events
+  window.zappyAnalytics = {
+    track: trackEvent,
+    getVisitorId: function() { return visitorId; },
+    getSessionId: function() { return sessionId; }
+  };
+  
+})();
+</script>
+<!-- End Zappy Analytics -->
+    <meta property="og:title" content="גלי פרחים שלא דועכים לעולם — flowers that last forever">
+    <meta property="og:description" content="פרחים אמיתיים שנשארים יפים לנצח — ללא השקיה, ללא דהייה. קולקציית פרחים משומרים ומלאכותיים פרימיום שמביאה יופי נצחי לכל בית ואירוע. גלי את הקסם עכשיו.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="גלי פרחים שלא דועכים לעולם — flowers that last forever">
+    <meta name="twitter:description" content="פרחים אמיתיים שנשארים יפים לנצח — ללא השקיה, ללא דהייה. קולקציית פרחים משומרים ומלאכותיים פרימיום שמביאה יופי נצחי לכל בית ואירוע. גלי את הקסם עכשיו.">
+    <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  
+  
+  
+  
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .skip-link { position: absolute; top: 0; left: 0; transform: translateY(-200%); padding: 12px 18px; background: var(--bg-dark, #1a1a1a); color: var(--text-light, #fff); font-weight: 600; border-radius: 0 0 8px 0; z-index: 10000; }
+    .skip-link:focus { transform: none; outline: 2px solid var(--ring, #fff); outline-offset: 2px; }
+    :focus-visible { outline: 2px solid var(--ring, currentColor); outline-offset: 3px; }
+  </style>
+
+
+  
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512x512.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <!-- Cookie Consent -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css">
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
+    <!-- Mickidum Accessibility Toolbar -->
+    <script src="https://cdn.jsdelivr.net/gh/mickidum/acc_toolbar/acctoolbar/acctoolbar.min.js"></script>
+    <link rel="stylesheet" href="/styles.css">
+
+    <style id="zappy-dropdown-submenu-styles">
+      /* ========== DESKTOP DROPDOWN SUBMENU STYLES ========== */
+      /* Base styles for dropdown submenus - parent must be positioned */
+      .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { position: relative; }
+      /* Submenu base - hidden by default */
+      .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { display: block !important; position: absolute !important; top: 100%; left: 0; min-width: 220px; background: white; border-radius: 8px; box-shadow: 0 8px 25px rgba(0,0,0,0.15); padding: 8px 0; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; z-index: 1000; list-style: none; pointer-events: none; }
+      /* CRITICAL: Desktop hover styles to show dropdown */
+      .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Submenu item styling */
+      .sub-menu li { list-style: none; margin: 0; padding: 0; }
+      .sub-menu a { display: block !important; padding: 10px 16px !important; color: var(--text-dark, #333) !important; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background-color 0.2s; }
+      .sub-menu .zappy-nav-child > a { padding-left: 28px !important; font-size: 0.9em !important; opacity: 0.85 !important; }
+      [dir="rtl"] .sub-menu .zappy-nav-child > a, html[lang="he"] .sub-menu .zappy-nav-child > a, html[lang="ar"] .sub-menu .zappy-nav-child > a { padding-left: 10px !important; padding-right: 28px !important; }
+      .sub-menu .zappy-nav-parent > a { font-weight: 600 !important; }
+      .sub-menu a:hover { background-color: #f5f5f5; }
+      /* RTL (Hebrew/Arabic) dropdown positioning */
+      [dir="rtl"] .nav-menu .sub-menu, [dir="rtl"] nav .sub-menu, [dir="rtl"] .navbar .sub-menu, html[lang="he"] .nav-menu .sub-menu, html[lang="he"] nav .sub-menu, html[lang="he"] .navbar .sub-menu, html[lang="ar"] .nav-menu .sub-menu, html[lang="ar"] nav .sub-menu, html[lang="ar"] .navbar .sub-menu { left: auto !important; right: 0 !important; }
+      /* Hide empty dropdown menus (exclude catalog sub-menus that use <a> children instead of <li>) */
+      .sub-menu:empty, .sub-menu:not(:has(li:not(.zappy-hidden-menu-item))):not(:has(> a)), .sub-menu:not(:has(li)):not(:has(> a)) { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+      /* Desktop: show submenu on Menu Group hover */
+      li:has(.menu-group-title):hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Menu Group title styling */
+      .nav-menu > li > .menu-group-title, #navMenu > li > .menu-group-title { display: inline-block; padding: 0.5rem 1rem; cursor: default; user-select: none; }
+      
+      /* ========== MOBILE SUBMENU STYLES ========== */
+      @media (max-width: 768px) {
+        .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { position: static !important; transform: none !important; box-shadow: none !important; background: transparent !important; max-height: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: max-height 0.3s ease, opacity 0.3s ease; padding: 0 !important; border-radius: 0 !important; }
+        .navbar .sub-menu.mobile-expanded, .nav-menu .sub-menu.mobile-expanded, #navMenu .sub-menu.mobile-expanded { max-height: none !important; overflow-y: visible !important; opacity: 1 !important; visibility: visible !important; padding: 8px 0 8px 16px !important; }
+        [dir="rtl"] .sub-menu.mobile-expanded, html[lang="he"] .sub-menu.mobile-expanded { padding: 8px 16px 8px 0 !important; }
+        /* Disable hover behavior on mobile */
+        .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 0; visibility: hidden; pointer-events: none; }
+        .nav-menu li > .sub-menu.mobile-expanded, nav li > .sub-menu.mobile-expanded, .navbar li > .sub-menu.mobile-expanded, #navMenu li > .sub-menu.mobile-expanded { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+        .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { display: flex !important; flex-wrap: wrap !important; align-items: center !important; position: relative !important; min-height: 44px !important; }
+        .nav-menu li:has(.sub-menu) > a, nav li:has(.sub-menu) > a, .navbar li:has(.sub-menu) > a, #navMenu li:has(.sub-menu) > a { flex: 1 !important; min-width: 0 !important; }
+        .nav-menu li:has(.sub-menu) > .menu-group-title, nav li:has(.sub-menu) > .menu-group-title, .navbar li:has(.sub-menu) > .menu-group-title, #navMenu li:has(.sub-menu) > .menu-group-title { flex: 1 !important; min-width: 0 !important; padding: 0 !important; line-height: inherit !important; }
+        .nav-menu li:has(.sub-menu) > .sub-menu, nav li:has(.sub-menu) > .sub-menu, .navbar li:has(.sub-menu) > .sub-menu, #navMenu li:has(.sub-menu) > .sub-menu { flex-basis: 100% !important; width: 100% !important; }
+        .nav-menu li:has(.sub-menu) > a [class*="chevron"], .nav-menu li:has(.sub-menu) > a [class*="arrow"], .nav-menu li:has(.sub-menu) > a .fa-chevron-down, .nav-menu li:has(.sub-menu) > a .fa-angle-down, nav li:has(.sub-menu) > a [class*="chevron"], nav li:has(.sub-menu) > a [class*="arrow"], #navMenu li:has(.sub-menu) > a [class*="chevron"], #navMenu li:has(.sub-menu) > a [class*="arrow"] { display: none !important; visibility: hidden !important; }
+        .mobile-submenu-toggle { display: flex !important; align-items: center !important; justify-content: center !important; width: 44px !important; height: auto !important; background: transparent !important; border: none !important; cursor: pointer !important; color: var(--text-light) !important; position: static !important; flex-shrink: 0 !important; align-self: stretch !important; z-index: 2 !important; padding: 0 !important; margin: 0 !important; }
+        .mobile-submenu-toggle::after { content: '' !important; width: 0 !important; height: 0 !important; border-left: 6px solid transparent !important; border-right: 6px solid transparent !important; border-top: 7px solid currentColor !important; transition: transform 0.3s ease !important; }
+        .mobile-submenu-toggle.expanded::after { transform: rotate(180deg) !important; }
+        .sub-menu a { padding: 10px 0 !important; display: block !important; color: var(--text-light) !important; white-space: normal !important; }
+        .sub-menu .zappy-nav-child > a { padding-left: 28px !important; font-size: 0.9em !important; opacity: 0.85 !important; }
+        [dir="rtl"] .sub-menu .zappy-nav-child > a, html[lang="he"] .sub-menu .zappy-nav-child > a, html[lang="ar"] .sub-menu .zappy-nav-child > a { padding-left: 0 !important; padding-right: 28px !important; }
+        .sub-menu .zappy-nav-parent > a { font-weight: 600 !important; }
+        .nav-menu.active, #navMenu.active { max-width: 100vw !important; overflow-x: hidden !important; box-sizing: border-box !important; }
+        .navbar .sub-menu li a, nav.navbar .sub-menu li a, .zappy-products-dropdown .sub-menu a { color: var(--text-light) !important; }
+      }
+      @media (min-width: 769px) { .mobile-submenu-toggle { display: none !important; } }
+    </style>
+
+    <style id="zappy-widget-visibility">
+      html[dir="rtl"] .whatsapp-float { right: 20px !important; left: auto !important; }
+      html[dir="ltr"] .whatsapp-float, html:not([dir]) .whatsapp-float { left: 20px !important; right: auto !important; }
+      html[dir="rtl"] #mic-access-tool-general-button, html[dir="rtl"] .mic-access-tool-general-button,
+      html[dir="rtl"] #mic-init-access-tool .mic-access-tool-general-button,
+      html[dir="rtl"] #mic-init-access-tool #mic-access-tool-general-button,
+      html[dir="rtl"] ._access-icon { left: 20px !important; right: auto !important; }
+      html[dir="ltr"] #mic-access-tool-general-button, html[dir="ltr"] .mic-access-tool-general-button,
+      html[dir="ltr"] #mic-init-access-tool .mic-access-tool-general-button,
+      html[dir="ltr"] #mic-init-access-tool #mic-access-tool-general-button,
+      html[dir="ltr"] ._access-icon,
+      html:not([dir]) #mic-access-tool-general-button, html:not([dir]) .mic-access-tool-general-button,
+      html:not([dir]) #mic-init-access-tool .mic-access-tool-general-button,
+      html:not([dir]) #mic-init-access-tool #mic-access-tool-general-button,
+      html:not([dir]) ._access-icon { right: 20px !important; left: auto !important; }
+      @media (max-width: 768px) { .whatsapp-float { display: flex !important; } }
+      @media (min-width: 769px) { .whatsapp-float { display: flex !important; } }
+      @media (max-width: 768px) {
+        #mic-access-tool-general-button, .mic-access-tool-general-button,
+        #mic-init-access-tool .mic-access-tool-general-button, #mic-init-access-tool #mic-access-tool-general-button,
+        ._access-icon { display: flex !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+        #mic-access-tool-box.opened-mic-access-tool, .mic-access-tool-box.opened-mic-access-tool,
+        #mic-init-access-tool #mic-access-tool-box.opened-mic-access-tool {
+          visibility: visible !important; opacity: 1 !important; pointer-events: auto !important;
+        }
+      }
+      @media (min-width: 769px) {
+        #mic-access-tool-general-button, .mic-access-tool-general-button,
+        #mic-init-access-tool .mic-access-tool-general-button, #mic-init-access-tool #mic-access-tool-general-button,
+        ._access-icon { display: flex !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; }
+        #mic-access-tool-box.opened-mic-access-tool, .mic-access-tool-box.opened-mic-access-tool,
+        #mic-init-access-tool #mic-access-tool-box.opened-mic-access-tool {
+          visibility: visible !important; opacity: 1 !important; pointer-events: auto !important;
+        }
+      }
+    </style>
+</head>
+<body>
+
+
+    <div class="mobile-search-panel" id="mobile-search-panel">
+      <div class="search-wrapper">
+        <input type="text" id="mobile-search-input" placeholder="חיפוש מוצרים..." autocomplete="off">
+        <button class="search-submit" id="mobile-search-submit" title="חיפוש">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+        </button>
+        <button class="close-search" id="close-mobile-search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <div class="search-results" id="mobile-search-results"></div>
+    </div>
+  
+<script>window.ZAPPY_WEBSITE_ID = "f7200499-0ca6-40b8-b72a-d1cdd9d0389a";window.ZAPPY_API_BASE = "https://api.zappy5.com";</script><a class="skip-link" href="#main">דלג לתוכן הראשי</a>
+  <nav class="navbar" dir="rtl">
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+    <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+    <svg class="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" style="display: none;">
+      <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+  </button>
+
+  <button class="phone-header-btn" data-phone="" aria-label="Call">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+    </svg>
+  </button>
+
+  <div class="nav-container">
+    <div class="nav-right-group"><div class="nav-brand">
+      <a href="/" class="logo-link"><img class="logo" src="/assets/site-----image-1.webp" alt="flowers that last forever"></a>
+    </div><ul class="nav-menu" id="navMenu">
+
+    <li class="menu-item-has-children zappy-products-dropdown">
+      <a href="/products">
+        מוצרים
+        <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 9l6 6 6-6"></path>
+        </svg>
+      </a>
+      <ul class="sub-menu" id="zappy-nav-category-links">
+        <li><a href="/products">כל המוצרים</a></li>
+        <!-- Categories will be loaded dynamically -->
+      </ul>
+    </li>
+  <li><a href="/">בית</a></li><li><a href="/about">אודות</a></li><li><a href="/occasions-styling">אירועים וסטיילינג</a></li><li><a href="/contact">צור קשר</a></li></ul><div class="nav-ecommerce-icons nav-icons-left"><a href="/login" class="login-link nav-login" title="התחברות"><svg class="login-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></a><a href="#cart" class="cart-link nav-cart" id="cart-drawer-toggle" title="עגלת קניות"><svg class="cart-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg><span class="cart-count">0</span></a><div class="nav-search-box">
+    <input type="text" class="nav-search-input" id="nav-search-input" placeholder="חיפוש מוצרים..." autocomplete="off">
+    <button class="nav-search-btn" id="nav-search-btn" title="חיפוש">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+    </button>
+    <div class="nav-search-results" id="nav-search-results"></div>
+  </div></div><div class="nav-ecommerce-icons nav-icons-right"><button class="nav-search-toggle" id="mobile-search-toggle" title="חיפוש"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg></button></div></div>
+
+    
+
+    
+  </div>
+</nav>
+<script>
+
+// Navbar Mobile Menu Toggle and Contrast Fix
+(function() {
+  // Use 'load' event instead of 'DOMContentLoaded' to ensure we run AFTER all other scripts
+  window.addEventListener('load', function() {
+    
+    // FIX MOBILE BUTTON CONTRAST
+    // Detect navbar background color and apply contrasting color to mobile buttons
+    const navbar = document.querySelector('.navbar, nav, header');
+    if (!navbar) {
+      console.log('[Navbar] Navbar element not found');
+      return;
+    }
+    
+    // DECLARE VARIABLES EARLY to avoid Temporal Dead Zone errors
+    // These are used in multiple places below
+    let mobileToggle = document.getElementById('mobileToggle') ||
+                       document.querySelector('.mobile-toggle') ||
+                       document.querySelector('.hamburger') ||
+                       document.querySelector('.hamburger-menu') ||
+                       document.querySelector('.menu-toggle') ||
+                       document.querySelector('.burger-menu') ||
+                       document.querySelector('[aria-label="Menu"]') ||
+                       document.querySelector('[aria-label="תפריט"]');
+    
+    const phoneBtn = document.querySelector('.phone-header-btn');
+    
+    const computedStyle = window.getComputedStyle(navbar);
+    let bgColor = computedStyle.backgroundColor;
+    
+    console.log('[Navbar] Initial navbar background:', bgColor);
+    
+    // Check if background is transparent or rgba with 0 alpha
+    const isTransparent = bgColor === 'transparent' || 
+                         bgColor === 'rgba(0, 0, 0, 0)' ||
+                         (bgColor.startsWith('rgba') && bgColor.includes(', 0)'));
+    
+    if (isTransparent) {
+      // Check for background-image or gradient
+      const bgImage = computedStyle.backgroundImage;
+      if (bgImage && bgImage !== 'none') {
+        console.log('[Navbar] Navbar has background image/gradient, using dark text');
+        bgColor = 'rgb(240, 240, 240)'; // Assume light background
+      } else {
+        // Transparent navbar - check body background
+        const bodyBg = window.getComputedStyle(document.body).backgroundColor;
+        console.log('[Navbar] Navbar transparent, using body background:', bodyBg);
+        bgColor = bodyBg;
+      }
+    }
+    
+    // Calculate luminance to determine if background is light or dark
+    const rgb = bgColor.match(/\d+/g);
+    if (rgb && rgb.length >= 3) {
+      const r = parseInt(rgb[0]);
+      const g = parseInt(rgb[1]);
+      const b = parseInt(rgb[2]);
+      const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      
+      // Mobile button colors are set by Claude's AI-generated CSS (same as .nav-menu a)
+      // No dynamic color overrides needed - colors come from the generated navbar CSS
+      console.log('[Navbar] Mobile button colors preserved from Claude CSS (luminance:', luminance.toFixed(2) + ')');
+      
+      // FIX ICON SIZES - Ensure SVGs are properly sized and visible
+      // INJECT CRITICAL CSS TO OVERRIDE ANY CONFLICTING RULES
+      const criticalCSS = document.createElement('style');
+      criticalCSS.id = 'zappy-mobile-nav-fix';
+      const htmlLang = document.documentElement.lang || 'en';
+      const htmlDir = document.documentElement.dir || 'ltr';
+      // Check both dir attribute AND lang for RTL detection
+      // dir="rtl" is the most reliable indicator
+      const isRTL = htmlDir === 'rtl' || htmlLang === 'he' || htmlLang === 'ar';
+      
+      criticalCSS.textContent = `
+        /* Hide mobile buttons on desktop, show only on mobile */
+        @media (min-width: 769px) {
+          .mobile-toggle,
+          .phone-header-btn {
+            display: none !important;
+          }
+        }
+        
+        /* Show and position mobile buttons correctly on mobile */
+        @media (max-width: 768px) {
+          .navbar,
+          nav.navbar {
+            min-height: 70px !important;
+          }
+
+          .mobile-toggle,
+          .phone-header-btn {
+            position: absolute !important;
+            top: 0 !important;
+            bottom: 0 !important;
+            margin-top: auto !important;
+            margin-bottom: auto !important;
+            transform: none !important;
+            z-index: 1001 !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 36px !important;
+            height: 36px !important;
+            border-radius: 50% !important;
+            border: none !important;
+            cursor: pointer !important;
+            padding: 6px !important;
+            background: none !important;
+            color: var(--nav-text, var(--text-light)) !important;
+            touch-action: manipulation !important;
+            -webkit-tap-highlight-color: transparent !important;
+          }
+
+          html[data-zappy-site-type="ecommerce"] .phone-header-btn,
+          body[data-zappy-site-type="ecommerce"] .phone-header-btn,
+          html[data-zappy-site-type="ecommerce"] header .phone-header-btn,
+          html[data-zappy-site-type="ecommerce"] nav .phone-header-btn {
+            display: none !important;
+            visibility: hidden !important;
+            width: 0 !important;
+            height: 0 !important;
+            min-width: 0 !important;
+            overflow: hidden !important;
+          }
+          
+          /* LTR positioning (default): hamburger LEFT, phone RIGHT */
+          html:not([dir="rtl"]):not([lang="he"]):not([lang="ar"]) .mobile-toggle,
+          html[dir="ltr"] .mobile-toggle {
+            left: 12px !important;
+            right: auto !important;
+          }
+          html:not([dir="rtl"]):not([lang="he"]):not([lang="ar"]) .phone-header-btn,
+          html[dir="ltr"] .phone-header-btn {
+            right: 12px !important;
+            left: auto !important;
+          }
+          
+          /* RTL positioning: hamburger RIGHT, phone LEFT */
+          html[dir="rtl"] .mobile-toggle,
+          html[lang="he"] .mobile-toggle,
+          html[lang="ar"] .mobile-toggle {
+            right: 12px !important;
+            left: auto !important;
+          }
+          html[dir="rtl"] .phone-header-btn,
+          html[lang="he"] .phone-header-btn,
+          html[lang="ar"] .phone-header-btn {
+            left: 12px !important;
+            right: auto !important;
+          }
+          
+          /* CRITICAL: Ensure nav-container has min-height on mobile */
+          /* All children are positioned absolutely/fixed on mobile, so height:auto collapses to 0 */
+          .nav-container {
+            min-height: 70px !important;
+            position: relative !important;
+          }
+          
+          /* Ensure SVG icons are properly sized and inherit color */
+          .mobile-toggle svg,
+          .phone-header-btn svg {
+            width: 24px !important;
+            height: 24px !important;
+            /* Don't force display - let JavaScript control hamburger/close toggle */
+          }
+          
+          /* Reset nav-cta-container on mobile - remove desktop box-shadow/padding */
+          /* that creates a visible ghost box when CTA button is hidden */
+          .nav-cta-container {
+            box-shadow: none !important;
+            padding: 0 !important;
+          }
+          
+          /* Hide nav-cta-container entirely on mobile when there's no lang-switcher */
+          /* (only the CTA button is inside, and it's hidden on mobile) */
+          .nav-cta-container:not(:has(.lang-switcher)) {
+            display: none !important;
+          }
+          
+          /* CRITICAL: Prevent hero image fade gradient from bleeding over headline text */
+          /* The .image-fade-gradient has bottom: -30px (extends below parent) */
+          /* On mobile stacked layout, this overlaps the h1 text below the image */
+          .hero-image-column {
+            overflow: hidden !important;
+          }
+          .image-fade-gradient {
+            bottom: 0 !important;
+          }
+          
+          /* Hide desktop language switcher on mobile - hamburger menu handles it */
+          /* High specificity to override stored CSS */
+          .lang-switcher,
+          .nav-cta-container .lang-switcher,
+          .nav-container .lang-switcher,
+          .navbar .lang-switcher,
+          .navbar .nav-cta-container .lang-switcher {
+            display: none !important;
+          }
+        }
+      `;
+      
+      // Remove existing fix if present and inject new one
+      const existing = document.getElementById('zappy-mobile-nav-fix');
+      if (existing) existing.remove();
+      document.head.appendChild(criticalCSS);
+      
+      console.log('[Navbar] Critical CSS injected for mobile nav positioning');
+      
+      // ONLY apply inline positioning styles on mobile viewport
+      // On desktop, the CSS handles hiding these buttons with display: none
+      // Inline styles were breaking desktop layout by overriding CSS
+      const isMobileViewport = window.innerWidth <= 768;
+      
+      if (mobileToggle) {
+        // Icon sizing applies to all viewports for consistency
+        const hamburgerIcon = mobileToggle.querySelector('.hamburger-icon');
+        const closeIcon = mobileToggle.querySelector('.close-icon');
+        
+        if (hamburgerIcon) {
+          hamburgerIcon.style.setProperty('width', '24px', 'important');
+          hamburgerIcon.style.setProperty('height', '24px', 'important');
+          hamburgerIcon.style.setProperty('display', 'block', 'important'); // Show hamburger by default
+        }
+        if (closeIcon) {
+          closeIcon.style.setProperty('width', '24px', 'important');
+          closeIcon.style.setProperty('height', '24px', 'important');
+          closeIcon.style.setProperty('display', 'none', 'important'); // Hide close icon by default
+        }
+        
+        // ONLY set positioning inline styles on mobile
+        if (isMobileViewport) {
+          mobileToggle.style.setProperty('position', 'absolute', 'important');
+          mobileToggle.style.setProperty('top', '0', 'important');
+          mobileToggle.style.setProperty('bottom', '0', 'important');
+          mobileToggle.style.setProperty('margin-top', 'auto', 'important');
+          mobileToggle.style.setProperty('margin-bottom', 'auto', 'important');
+          mobileToggle.style.setProperty('transform', 'none', 'important');
+          mobileToggle.style.setProperty('z-index', '1001', 'important');
+          
+          // Clear any inline left/right so CSS can take over based on html[dir]
+          mobileToggle.style.removeProperty('left');
+          mobileToggle.style.removeProperty('right');
+          
+          console.log('[Navbar] Mobile toggle positioning applied (mobile viewport)');
+        } else {
+          // On desktop, clear any positioning styles to let CSS handle it
+          mobileToggle.style.removeProperty('position');
+          mobileToggle.style.removeProperty('top');
+          mobileToggle.style.removeProperty('transform');
+          mobileToggle.style.removeProperty('z-index');
+          mobileToggle.style.removeProperty('left');
+          mobileToggle.style.removeProperty('right');
+          console.log('[Navbar] Desktop viewport - cleared mobile toggle inline positioning');
+        }
+      }
+      
+      if (phoneBtn) {
+        // Icon sizing applies to all viewports
+        const phoneIcon = phoneBtn.querySelector('svg');
+        if (phoneIcon) {
+          phoneIcon.style.width = '24px';
+          phoneIcon.style.height = '24px';
+          phoneIcon.setAttribute('width', '24');
+          phoneIcon.setAttribute('height', '24');
+        }
+        
+        // ONLY set positioning inline styles on mobile
+        if (isMobileViewport) {
+          phoneBtn.style.setProperty('position', 'absolute', 'important');
+          phoneBtn.style.setProperty('top', '0', 'important');
+          phoneBtn.style.setProperty('bottom', '0', 'important');
+          phoneBtn.style.setProperty('margin-top', 'auto', 'important');
+          phoneBtn.style.setProperty('margin-bottom', 'auto', 'important');
+          phoneBtn.style.setProperty('transform', 'none', 'important');
+          phoneBtn.style.setProperty('z-index', '1001', 'important');
+          
+          // Clear any inline left/right so CSS can take over based on html[dir]
+          phoneBtn.style.removeProperty('left');
+          phoneBtn.style.removeProperty('right');
+          
+          console.log('[Navbar] Phone button positioning applied (mobile viewport)');
+        } else {
+          // On desktop, clear any positioning styles to let CSS handle it
+          phoneBtn.style.removeProperty('position');
+          phoneBtn.style.removeProperty('top');
+          phoneBtn.style.removeProperty('transform');
+          phoneBtn.style.removeProperty('z-index');
+          phoneBtn.style.removeProperty('left');
+          phoneBtn.style.removeProperty('right');
+          console.log('[Navbar] Desktop viewport - cleared phone button inline positioning');
+        }
+      }
+    } else {
+      console.log('[Navbar] Could not parse background color:', bgColor);
+    }
+    
+    // MOBILE MENU TOGGLE
+    // Re-query in case DOM changed (mobileToggle already declared at top of function)
+    mobileToggle = document.getElementById('mobileToggle') ||
+                   document.querySelector('.mobile-toggle') ||
+                   document.querySelector('.hamburger') ||
+                   document.querySelector('.hamburger-menu') ||
+                   document.querySelector('.menu-toggle') ||
+                   document.querySelector('.burger-menu') ||
+                   document.querySelector('[aria-label="Menu"]') ||
+                   document.querySelector('[aria-label="תפריט"]');
+    
+    // EXPANDED SEARCH: Find nav menu by ID or class
+    const navMenu = document.getElementById('navMenu') ||
+                  document.querySelector('.nav-menu') ||
+                  document.querySelector('.nav-links') ||
+                  document.querySelector('nav ul:not(.submenu)');
+    
+    if (!mobileToggle || !navMenu) {
+      console.log('[Navbar] Mobile toggle or menu not found:', { toggle: !!mobileToggle, menu: !!navMenu });
+      return;
+    }
+    
+    // Ensure navMenu has ID for CSS targeting
+    if (!navMenu.id) {
+      navMenu.id = 'navMenu';
+    }
+    
+    console.log('[Navbar] Initializing mobile menu...');
+    
+    // Remove any existing event listeners by cloning the button
+    const newToggle = mobileToggle.cloneNode(true);
+    mobileToggle.parentNode.replaceChild(newToggle, mobileToggle);
+    
+    // Toggle menu handler (shared by click and touchend)
+    function handleToggle(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      
+      const hamburgerIcon = newToggle.querySelector('.hamburger-icon');
+      const closeIcon = newToggle.querySelector('.close-icon');
+      const isActive = navMenu.classList.contains('active');
+      
+      if (isActive) {
+        // Close menu
+        navMenu.classList.remove('active');
+        if (hamburgerIcon) hamburgerIcon.style.setProperty('display', 'block', 'important');
+        if (closeIcon) closeIcon.style.setProperty('display', 'none', 'important');
+        document.body.style.overflow = '';
+        console.log('[Navbar] Menu closed');
+      } else {
+        // Open menu
+        navMenu.classList.add('active');
+        if (hamburgerIcon) hamburgerIcon.style.setProperty('display', 'none', 'important');
+        if (closeIcon) closeIcon.style.setProperty('display', 'block', 'important');
+        document.body.style.overflow = 'hidden';
+        console.log('[Navbar] Menu opened');
+      }
+    }
+    
+    // Use click for desktop/emulation and touchend as iOS Safari fallback.
+    // Prevent double-fire with a timestamp guard.
+    var lastToggleTime = 0;
+    function guardedToggle(e) {
+      var now = Date.now();
+      if (now - lastToggleTime < 300) return;
+      lastToggleTime = now;
+      handleToggle(e);
+    }
+    
+    newToggle.addEventListener('click', guardedToggle);
+    newToggle.addEventListener('touchend', guardedToggle);
+    
+    // Close menu when clicking nav links (but NOT dropdown toggles)
+    const navLinks = navMenu.querySelectorAll('a');
+    navLinks.forEach(function(link) {
+      link.addEventListener('click', function() {
+        // Don't close if it's a dropdown child (unless it's a real navigation link)
+        if (this.getAttribute('href') === '#') return;
+        
+        const hamburgerIcon = newToggle.querySelector('.hamburger-icon');
+        const closeIcon = newToggle.querySelector('.close-icon');
+        
+        navMenu.classList.remove('active');
+        if (hamburgerIcon) hamburgerIcon.style.setProperty('display', 'block', 'important');
+        if (closeIcon) closeIcon.style.setProperty('display', 'none', 'important');
+        document.body.style.overflow = '';
+        console.log('[Navbar] Menu closed (link clicked)');
+      });
+    });
+    
+    // DROPDOWN MENU TOGGLE (for mobile and touch devices)
+    var dropdownToggles = navMenu.querySelectorAll('.dropdown-toggle');
+    dropdownToggles.forEach(function(toggle) {
+      toggle.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var parent = this.closest('.nav-dropdown');
+        if (!parent) return;
+        
+        // Close other open dropdowns at the same level
+        var siblings = parent.parentNode.querySelectorAll('.nav-dropdown.open');
+        siblings.forEach(function(sib) {
+          if (sib !== parent) sib.classList.remove('open');
+        });
+        
+        parent.classList.toggle('open');
+        console.log('[Navbar] Dropdown toggled:', parent.classList.contains('open') ? 'open' : 'closed');
+      });
+    });
+    
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('.nav-dropdown')) {
+        var openDropdowns = document.querySelectorAll('.nav-dropdown.open');
+        openDropdowns.forEach(function(dd) { dd.classList.remove('open'); });
+      }
+    });
+    
+    console.log('[Navbar] Dropdown handlers initialized for ' + dropdownToggles.length + ' dropdowns');
+    
+    // Phone button functionality (phoneBtn already declared at top of function)
+    if (phoneBtn) {
+      phoneBtn.addEventListener('click', function() {
+        // Get phone number from placeholder in page or use default
+        const phoneLinks = document.querySelectorAll('a[href^="tel:"]');
+        const phoneNumber = phoneLinks.length > 0 
+          ? phoneLinks[0].getAttribute('href').replace('tel:', '')
+          : '[business_phone]';
+        
+        window.location.href = 'tel:' + phoneNumber;
+        console.log('[Navbar] Phone button clicked');
+      });
+    }
+    
+    console.log('[Navbar] Mobile menu initialized successfully');
+    
+    // WhatsApp button visibility is now controlled via CSS (siteSettings).
+    // No JS-based desktop hiding — the button is visible on both mobile and desktop by default.
+  });
+})();
+
+</script>
+  
+  <main id="main">
+    <section data-band-index="0" class="index-hero-section" data-layout-spec="בית-hero" dir="rtl" data-hero-type="fullscreen-scrim">
+  <!-- Background Image -->
+  <div class="index-hero-bg">
+    <img loading="eager" fetchpriority="high" data-hero-bg="true" data-placeholder="index-hero-image-1" data-context="Opulent still-life arrangement of preserved and artificial flowers — lush dark burgundy roses, blush peonies, dried eucalyptus, and golden dried botanicals styled like a luxury fragrance campaign. Deep plum and berry tones, dramatic chiaroscuro lighting, luminous petal highlights, dark romantic atmosphere. Shot on a rich velvet dark surface with soft bokeh background. Editorial, cinematic, high-fashion aesthetic." width="1440" height="900" src="/assets/site-index-hero-image-1.webp" alt="סידור פרחים מלכותי של פרחים משומרים ומלאכותיים בגוונים עמוקים של שזיף ובורדו">
+  </div>
+
+  <!-- Scrim Overlay -->
+  <div class="index-hero-scrim" aria-hidden="true"></div>
+
+  <!-- Grain Texture Overlay -->
+  <div class="index-hero-grain" aria-hidden="true"></div>
+
+  <!-- Decorative Corner Flourish -->
+  <div class="index-hero-corner-flourish" aria-hidden="true">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" width="160" height="160">
+      <path d="M140 20 Q120 10 100 25 Q85 35 90 55 Q95 70 80 75 Q65 80 55 70 Q40 55 50 35 Q58 18 75 15 Q95 10 110 5" stroke="#D9B76A" stroke-width="0.8" stroke-linecap="round" fill="none" opacity="0.55"></path>
+      <path d="M130 15 Q115 8 105 20 Q98 30 108 42 Q118 52 110 62 Q102 72 90 68" stroke="#D9B76A" stroke-width="0.6" stroke-linecap="round" fill="none" opacity="0.35"></path>
+      <circle cx="100" cy="25" r="2.5" fill="#D9B76A" opacity="0.45"></circle>
+      <circle cx="82" cy="74" r="2" fill="#D9B76A" opacity="0.35"></circle>
+      <circle cx="55" cy="70" r="1.8" fill="#D9B76A" opacity="0.3"></circle>
+      <path d="M120 5 Q130 18 125 30 Q120 42 108 44" stroke="#D9B76A" stroke-width="0.5" stroke-linecap="round" fill="none" opacity="0.25"></path>
+      <path d="M100 25 Q92 18 88 8" stroke="#D9B76A" stroke-width="0.5" stroke-linecap="round" fill="none" opacity="0.3"></path>
+      <path d="M90 55 Q82 48 84 38 Q86 28 95 25" stroke="#D9B76A" stroke-width="0.5" stroke-linecap="round" fill="none" opacity="0.3"></path>
+    </svg>
+  </div>
+
+  <!-- Hero Content -->
+  <div class="index-hero-container">
+    <div class="index-hero-content">
+      <!-- Editorial Label -->
+      <span class="index-hero-label">פרחים שמחזיקים לנצח</span>
+
+      <!-- Main Headline -->
+      <h1 class="index-hero-h1">יופי שלא<br>דועך לעולם</h1>
+
+      <!-- Supporting Subtitle -->
+      <h3 class="index-hero-subtitle">פרחים משומרים ומלאכותיים בעיצוב פרימיום — מתנה נצחית שמספרת סיפור ללא תאריך תפוגה.</h3>
+
+      <!-- CTA Buttons -->
+      <div class="index-hero-ctas">
+        <a href="/contact" class="index-hero-btn-primary">צרי קשר</a>
+        <a href="/gallery" class="index-hero-btn-secondary">הגלריה שלנו</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Divider -->
+  <div class="index-hero-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="heroBottomGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#F4E7EC"></stop>
+          <stop offset="50%" stop-color="#EDD5DE"></stop>
+          <stop offset="100%" stop-color="#F4E7EC"></stop>
+        </linearGradient>
+      </defs>
+      <path d="M0,90 L0,52 Q60,42 120,50 T240,44 Q300,50 360,42 T480,48 Q540,42 600,50 T720,44 Q780,50 840,42 T960,48 Q1020,42 1080,50 T1200,44 Q1300,50 1360,46 L1440,50 L1440,90 Z" fill="var(--bg-light)"></path>
+    </svg>
+  </div>
+</section>
+
+    <section class="featured-products-section" id="featured-products" data-zappy-dynamic="true">
+      <div class="container">
+        <h2 class="section-title">מוצרים מומלצים</h2>
+        <div class="product-grid featured-grid" id="zappy-featured-products">
+          <div class="loading-products">טוען מוצרים...</div>
+        </div>
+        <div class="view-all-products">
+          <a href="/products" class="btn btn-primary">צפה בכל המוצרים →</a>
+        </div>
+      </div>
+    </section>
+  
+
+    <section class="featured-categories-section" id="featured-categories" data-zappy-dynamic="true">
+      <div class="container">
+        <h2 class="section-title">קנו לפי קטגוריה</h2>
+        <div class="category-blocks" id="zappy-featured-categories">
+          <div class="loading-categories">טוען מוצרים...</div>
+        </div>
+      </div>
+    </section>
+  
+
+<section data-band-index="1" class="index-features-section" data-layout-spec="בית-features" dir="rtl">
+  <!-- Decorative petal texture overlay -->
+  <div class="index-features-texture" aria-hidden="true"></div>
+
+  <div class="index-features-container">
+    <!-- START (right) column: content -->
+    <div class="index-features-content">
+      <!-- Editorial label -->
+      <span class="index-features-eyebrow">מדוע פרחים שלא נובלים</span>
+
+      <!-- Gold ornament rule -->
+      <div class="index-features-rule" aria-hidden="true"></div>
+
+      <h2 class="index-features-heading">יופי שאינו
+מכיר גבולות זמן</h2>
+
+      <p class="index-features-intro">פרחים שנמשכים לנצח — real flowers that last forever — אינם תחליף לפרחים טריים. הם יצירות אמנות שמתגוררות בביתך, מעטרות שולחן, ומספרות סיפור של רגע שנשמר לתמיד.</p>
+
+      <!-- Feature blocks -->
+      <ul class="index-features-list">
+        <li class="index-features-item">
+          <div class="index-features-item-icon" aria-hidden="true">
+            <svg data-element-type="icon" data-icon-type="svg" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="14" cy="14" r="13" stroke="currentColor" stroke-width="1"></circle>
+              <path d="M14 6 C14 6 10 10 10 14 C10 17.3 11.8 19 14 19 C16.2 19 18 17.3 18 14 C18 10 14 6 14 6Z" stroke="currentColor" stroke-width="1" fill="none"></path>
+              <path d="M14 19 L14 23" stroke="currentColor" stroke-width="1"></path>
+              <path d="M10 15 C8 14 6 15 6 15" stroke="currentColor" stroke-width="1"></path>
+              <path d="M18 15 C20 14 22 15 22 15" stroke="currentColor" stroke-width="1"></path>
+            </svg>
+          </div>
+          <div class="index-features-item-content">
+            <h3 class="index-features-item-title">יופי נצחי, ללא פשרות</h3>
+            <p class="index-features-item-text">ever lasting flowers שלנו שומרים על גוונם, צורתם ועדינותם שנים רבות קדימה — ללא השקיה, ללא קמילה, ללא הצטערות. כל פרח הוא עדות לרגע שנשמר לנצח.</p>
+          </div>
+        </li>
+
+        <li class="index-features-item">
+          <div class="index-features-item-icon" aria-hidden="true">
+            <svg data-element-type="icon" data-icon-type="svg" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="8" width="20" height="16" rx="1" stroke="currentColor" stroke-width="1"></rect>
+              <path d="M9 8 L9 5 Q14 2 19 5 L19 8" stroke="currentColor" stroke-width="1" fill="none"></path>
+              <path d="M10 16 L13 19 L18 13" stroke="currentColor" stroke-width="1.2"></path>
+            </svg>
+          </div>
+          <div class="index-features-item-content">
+            <h3 class="index-features-item-title">מתנה יוקרתית שנשארת</h3>
+            <p class="index-features-item-text">מארז פרחים שנמסר היום יעמוד על המדף גם עוד שנה. מתנה שמוכיחה כוונה, טעם ואהבה — הרבה אחרי שכל שאר הפרחים נבלו. last forever flowers הם המתנה שזוכרים.</p>
+          </div>
+        </li>
+
+        <li class="index-features-item">
+          <div class="index-features-item-icon" aria-hidden="true">
+            <svg data-element-type="icon" data-icon-type="svg" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14 3 L14 25" stroke="currentColor" stroke-width="1"></path>
+              <path d="M14 7 C14 7 8 8 7 13 C6 17 10 19 14 17" stroke="currentColor" stroke-width="1" fill="none"></path>
+              <path d="M14 7 C14 7 20 8 21 13 C22 17 18 19 14 17" stroke="currentColor" stroke-width="1" fill="none"></path>
+              <path d="M10 23 L18 23" stroke="currentColor" stroke-width="1"></path>
+            </svg>
+          </div>
+          <div class="index-features-item-content">
+            <h3 class="index-features-item-title">אלגנטיות ללא טרחה</h3>
+            <p class="index-features-item-text">עיצוב הבית מגיע לשיאו כשהפרטים מדברים בעצמם. פרחינו המשומרים מביאים את קסם הטבע פנימה מבלי לדרוש שום תחזוקה — רק להניח, ליהנות, ולהתפעל.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- END (left) column: imagery -->
+    <div class="index-features-imagery">
+      <!-- Blush backplate -->
+      <div class="index-features-backplate" aria-hidden="true"></div>
+
+      <!-- Gold-framed image -->
+      <div class="index-features-image-frame">
+        <div class="index-features-image-border" aria-hidden="true"></div>
+        <img loading="lazy" decoding="async" data-placeholder="index-features-image-1" data-context="A tall, sculptural arrangement of preserved and artificial flowers in a luxury still-life setting — featuring blush roses, dried pampas grass, and deep burgundy blooms in a slender antique-gold vase against a soft cream background. The composition feels like a high-fashion beauty campaign product shot: dramatic lighting from above-left casting gentle shadows, petals rendered in exquisite detail, rich textures of velvet petals and papery dried flowers. Mood: premium, editorial, timeless — like a Sephora perfume campaign reimagined as florals. Aspect ratio 3:4, portrait orientation." width="480" height="640" src="/assets/site-index-features-image-1.webp" alt="סידור פרחים משומרים יוקרתי — פרחים שנמשכים לנצח">
+      </div>
+
+      <!-- Decorative fine-line corner flourish -->
+      <svg class="index-features-corner-motif" data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 10 Q30 5 40 20 Q50 35 35 45 Q20 55 25 70 Q30 85 50 80" stroke="currentColor" stroke-width="0.8" fill="none"></path>
+        <path d="M40 20 Q45 10 55 15 Q60 20 52 28" stroke="currentColor" stroke-width="0.8" fill="none"></path>
+        <circle cx="55" cy="15" r="3" fill="none" stroke="currentColor" stroke-width="0.8"></circle>
+        <path d="M25 70 Q15 78 20 90 Q25 100 35 95" stroke="currentColor" stroke-width="0.8" fill="none"></path>
+        <circle cx="35" cy="95" r="2.5" fill="none" stroke="currentColor" stroke-width="0.8"></circle>
+        <path d="M35 45 Q55 40 60 55 Q65 68 50 72" stroke="currentColor" stroke-width="0.8" fill="none"></path>
+        <circle cx="50" cy="72" r="2" fill="none" stroke="currentColor" stroke-width="0.8"></circle>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Bottom petal-curve divider -->
+  <div class="index-features-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,90 L0,45 Q60,30 120,48 Q180,65 240,40 Q300,18 360,42 Q420,62 480,35 Q540,12 600,38 Q660,60 720,32 Q780,8 840,36 Q900,58 960,30 Q1020,6 1080,34 Q1140,58 1200,28 Q1260,4 1320,38 Q1380,62 1440,40 L1440,90 Z" fill="#F4E7EC"></path>
+    </svg>
+  </div>
+</section>
+
+<section data-band-index="2" class="index-gallery-section" data-layout-spec="בית-gallery" dir="rtl">
+
+  <!-- Decorative Monogram F -->
+  <div class="gallery-monogram" aria-hidden="true">
+    <svg viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg" data-no-icon-edit="true" aria-hidden="true">
+      <text x="10" y="240" font-family="Cormorant Garamond, Playfair Display, serif" font-size="260" fill="none" stroke="#D9B76A" stroke-width="1" opacity="0.35">פ</text>
+    </svg>
+  </div>
+
+  <div class="gallery-container">
+
+    <!-- Intro Block -->
+    <div class="gallery-intro">
+      <p class="gallery-label">האוסף שלנו</p>
+      <h2 class="gallery-heading">אמנות פרחים שאינם דועכים לעולם</h2>
+      <p class="gallery-subtext">גלו עולם של פרחים מלאכותיים ומשומרים שנשמרים לנצח — מתנות רומנטיות, עיצוב הבית, ועיצובים מרהיבים לאירועים. כל סידור הוא יצירת אמנות שלא תלכו לאיבוד.</p>
+    </div>
+
+    <!-- Asymmetric Gallery Grid -->
+    <div class="gallery-grid">
+
+      <!-- Large Feature Tile (spans 2 rows, right side) -->
+      <figure class="gallery-tile gallery-tile--large">
+        <img loading="lazy" decoding="async" data-placeholder="index-gallery-image-1" data-context="A dramatic, editorial-style photograph of a large luxurious bouquet of preserved roses and artificial peonies in deep blush pink and burgundy tones, arranged in an elegant dark ceramic vase on a marble surface. Soft studio lighting, premium lifestyle photography, luxury floral brand aesthetic, magazine quality." width="600" height="900" src="/assets/site-index-gallery-image-1.webp" alt="זר פרחים משומרים מפואר בגוונים ורודים ובורדו">
+        <figcaption class="gallery-tile__caption">
+          <span class="gallery-tile__tag">מתנות רומנטיות</span>
+        </figcaption>
+      </figure>
+
+      <!-- Small Tile 1 -->
+      <figure class="gallery-tile gallery-tile--small">
+        <img loading="lazy" decoding="async" data-placeholder="index-gallery-image-2" data-context="Elegant artificial flower arrangement for home styling — a minimalist white ceramic bowl with preserved dried pampas grass, soft ivory roses, and eucalyptus stems on a light linen background. Neutral tones, Scandinavian luxury home décor aesthetic, editorial photography." width="400" height="400" src="/assets/site-index-gallery-image-2.webp" alt="עיצוב בית עם פרחים מלאכותיים בגוונים ניטרליים">
+        <figcaption class="gallery-tile__caption">
+          <span class="gallery-tile__tag">עיצוב הבית</span>
+        </figcaption>
+      </figure>
+
+      <!-- Small Tile 2 -->
+      <figure class="gallery-tile gallery-tile--small">
+        <img loading="lazy" decoding="async" data-placeholder="index-gallery-image-3" data-context="A breathtaking preserved floral centerpiece for a luxury event — an extravagant tall arrangement of artificial orchids, roses, and tropical leaves in deep forest green and gold tones, displayed on a white event table with candlelight. Cinematic event styling, ultra-premium aesthetic." width="400" height="400" src="/assets/site-index-gallery-image-3.webp" alt="מרכזית פרחים מפוארת לאירוע">
+        <figcaption class="gallery-tile__caption">
+          <span class="gallery-tile__tag">אירועים ומסיבות</span>
+        </figcaption>
+      </figure>
+
+      <!-- Small Tile 3 -->
+      <figure class="gallery-tile gallery-tile--small">
+        <img loading="lazy" decoding="async" data-placeholder="index-gallery-image-4" data-context="A sculptural artificial floral centerpiece — a geometric glass terrarium filled with preserved moss, miniature dried flowers, and faux succulents in muted sage green and terracotta tones. Artisan craft meets botanical sculpture, editorial still-life photography, luxury lifestyle brand." width="400" height="400" src="/assets/site-index-gallery-image-4.webp" alt="פסל פרחי מלאכותי בסגנון בוטני">
+        <figcaption class="gallery-tile__caption">
+          <span class="gallery-tile__tag">פסלי פרחים</span>
+        </figcaption>
+      </figure>
+
+      <!-- Small Tile 4 -->
+      <figure class="gallery-tile gallery-tile--small">
+        <img loading="lazy" decoding="async" data-placeholder="index-gallery-image-5" data-context="A romantic gift box presentation of preserved forever roses — a luxury black velvet box open to reveal a single perfectly preserved deep red rose surrounded by dried lavender and gold leaf accents. Premium gifting, Valentine day luxury, editorial close-up photography with soft bokeh." width="400" height="400" src="/assets/site-index-gallery-image-5.webp" alt="קופסת מתנה עם ורד משומר לנצח">
+        <figcaption class="gallery-tile__caption">
+          <span class="gallery-tile__tag">מתנות יוקרה</span>
+        </figcaption>
+      </figure>
+
+    </div>
+    <!-- End Gallery Grid -->
+
+    <!-- CTA -->
+    <div class="gallery-cta-row">
+      <a href="/gallery" class="gallery-cta-btn">לגלריה המלאה</a>
+    </div>
+
+  </div>
+
+  <!-- Bottom Diagonal Divider: plum-to-teal gradient transitioning toward testimonials -->
+  <div class="gallery-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1440 90" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="galleryDividerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#2F6F6D"></stop>
+          <stop offset="100%" stop-color="#B63E6A"></stop>
+        </linearGradient>
+      </defs>
+      <path d="M0,90 L0,55 Q180,20 360,38 T720,18 Q900,8 1080,30 T1440,10 L1440,90 Z" fill="#1E1520"></path>
+    </svg>
+  </div>
+
+</section>
+
+<section data-band-index="3" class="index-testimonials-section" dir="rtl" data-layout-spec="בית-testimonials">
+  <!-- Decorative botanical corner SVG -->
+  <svg class="itm-botanical-corner" data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#D9B76A" stroke-width="0.8" opacity="0.18">
+      <path d="M180,20 Q160,40 140,35 Q120,30 110,50 Q100,70 80,65"></path>
+      <path d="M180,20 Q170,50 155,60 Q140,70 130,90"></path>
+      <path d="M150,30 Q145,45 135,48 Q125,51 120,65"></path>
+      <circle cx="110" cy="50" r="4"></circle>
+      <circle cx="130" cy="90" r="3"></circle>
+      <circle cx="80" cy="65" r="3.5"></circle>
+      <path d="M165,25 Q158,38 148,40"></path>
+      <path d="M140,35 Q132,42 128,55 Q124,68 112,72"></path>
+      <circle cx="112" cy="72" r="2.5"></circle>
+      <circle cx="148" cy="40" r="2"></circle>
+    </g>
+  </svg>
+
+  <!-- Decorative botanical corner SVG left -->
+  <svg class="itm-botanical-corner-left" data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#D9B76A" stroke-width="0.8" opacity="0.18" transform="scale(-1,1) translate(-200,0)">
+      <path d="M180,20 Q160,40 140,35 Q120,30 110,50 Q100,70 80,65"></path>
+      <path d="M180,20 Q170,50 155,60 Q140,70 130,90"></path>
+      <path d="M150,30 Q145,45 135,48 Q125,51 120,65"></path>
+      <circle cx="110" cy="50" r="4"></circle>
+      <circle cx="130" cy="90" r="3"></circle>
+      <circle cx="80" cy="65" r="3.5"></circle>
+      <path d="M165,25 Q158,38 148,40"></path>
+      <path d="M140,35 Q132,42 128,55 Q124,68 112,72"></path>
+      <circle cx="112" cy="72" r="2.5"></circle>
+      <circle cx="148" cy="40" r="2"></circle>
+    </g>
+  </svg>
+
+  <div class="itm-container">
+    <!-- Section Header -->
+    <header class="itm-header">
+      <p class="itm-eyebrow">מה אומרים עלינו</p>
+      <h2 class="itm-heading">פרחים שנשארים, רגשות שנזכרים</h2>
+      <p class="itm-subheading">פרחים שנמשכים לנצח — בניגוד לפרחים אמיתיים — מעוררים התפעלות אמיתית שוב ושוב. הנה מה שלקוחותינו חולקים.</p>
+    </header>
+
+    <nav class="zappy-catalog-menu rtl" id="zappy-catalog-menu" dir="rtl" style="display:none">
+      <div class="catalog-menu-container">
+        <a href="/products" class="catalog-menu-item catalog-menu-all">כל המוצרים</a>
+        <div class="catalog-menu-categories" id="zappy-category-links">
+          <!-- Categories will be loaded dynamically -->
+        </div>
+      </div>
+    </nav>
+  
+
+    <!-- Gold ornamental rule -->
+    <div class="itm-ornament" aria-hidden="true">
+      <span class="itm-ornament-line"></span>
+      <svg data-no-icon-edit="true" aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="9" cy="9" r="2.5" fill="#D9B76A" opacity="0.7"></circle>
+        <circle cx="9" cy="9" r="5" fill="none" stroke="#D9B76A" stroke-width="0.8" opacity="0.4"></circle>
+      </svg>
+      <span class="itm-ornament-line"></span>
+    </div>
+
+    <!-- Testimonial Cards -->
+    <div class="itm-cards-grid">
+      <!-- Card 1 -->
+      <article class="itm-card">
+        <!-- Embossed corner flourish -->
+        <svg class="itm-card-corner" data-no-icon-icon="true" aria-hidden="true" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" stroke="#D9B76A" stroke-width="0.7" opacity="0.12">
+            <path d="M70,5 Q55,15 45,12 Q35,9 28,22 Q21,35 10,32"></path>
+            <path d="M70,5 Q65,22 55,28 Q45,34 40,48"></path>
+            <circle cx="28" cy="22" r="2.5"></circle>
+            <circle cx="40" cy="48" r="2"></circle>
+          </g>
+        </svg>
+        <div class="itm-card-quote-mark" aria-hidden="true">“</div>
+        <blockquote class="itm-card-quote">
+          <p>קיבלתי את הסידור כמתנה ליום הולדת ועד היום הוא עומד על השידה שלי — מושלם כאילו הגיע אתמול. שום פרח אמיתי לא היה מחזיק כך. פשוט קסם.</p>
+        </blockquote>
+        <footer class="itm-card-footer">
+          <div class="itm-card-client">
+            <span class="itm-client-name">מיכל ר.</span>
+            <span class="itm-client-context">מתנה ליום הולדת</span>
+          </div>
+          <div class="itm-card-stars" aria-label="דירוג חמישה כוכבים">
+            <span aria-hidden="true">★★★★★</span>
+          </div>
+        </footer>
+      </article>
+
+      <!-- Card 2 — raised -->
+      <article class="itm-card itm-card--raised">
+        <svg class="itm-card-corner" data-no-icon-icon="true" aria-hidden="true" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" stroke="#D9B76A" stroke-width="0.7" opacity="0.14">
+            <path d="M70,5 Q55,15 45,12 Q35,9 28,22 Q21,35 10,32"></path>
+            <path d="M70,5 Q65,22 55,28 Q45,34 40,48"></path>
+            <circle cx="28" cy="22" r="2.5"></circle>
+            <circle cx="40" cy="48" r="2"></circle>
+          </g>
+        </svg>
+        <div class="itm-card-quote-mark" aria-hidden="true">“</div>
+        <blockquote class="itm-card-quote">
+          <p>עיצבנו את האולם עם הסידורים שלהם ותמונות הכלה יצאו מדהימות. כל האורחים שאלו איפה הזמנו — אף אחד לא האמין שאלו פרחים שנמשכים לנצח ולא פרחים טריים.</p>
+        </blockquote>
+        <footer class="itm-card-footer">
+          <div class="itm-card-client">
+            <span class="itm-client-name">שירה ואורי כ.</span>
+            <span class="itm-client-context">עיצוב אירוע חתונה</span>
+          </div>
+          <div class="itm-card-stars" aria-label="דירוג חמישה כוכבים">
+            <span aria-hidden="true">★★★★★</span>
+          </div>
+        </footer>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="itm-card">
+        <svg class="itm-card-corner" data-no-icon-icon="true" aria-hidden="true" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <g fill="none" stroke="#D9B76A" stroke-width="0.7" opacity="0.12">
+            <path d="M70,5 Q55,15 45,12 Q35,9 28,22 Q21,35 10,32"></path>
+            <path d="M70,5 Q65,22 55,28 Q45,34 40,48"></path>
+            <circle cx="28" cy="22" r="2.5"></circle>
+            <circle cx="40" cy="48" r="2"></circle>
+          </g>
+        </svg>
+        <div class="itm-card-quote-mark" aria-hidden="true">“</div>
+        <blockquote class="itm-card-quote">
+          <p>הזמנתי סידור לסלון הבית וכל מי שמגיע מתפעל. הצילומים שלי ברשתות קיבלו פי שלושה לייקים מהרגיל — הפרחים פשוט נראים יוקרתיים ומרהיבים בכל תאורה.</p>
+        </blockquote>
+        <footer class="itm-card-footer">
+          <div class="itm-card-client">
+            <span class="itm-client-name">נועה ב.</span>
+            <span class="itm-client-context">עיצוב הבית</span>
+          </div>
+          <div class="itm-card-stars" aria-label="דירוג חמישה כוכבים">
+            <span aria-hidden="true">★★★★★</span>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </div>
+
+  <!-- Bottom gold divider transitioning to next section -->
+  <div class="itm-divider-wrapper">
+    <div class="itm-gold-line" aria-hidden="true"></div>
+    <div class="itm-gold-haze" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section data-band-index="4" class="index-cta-section" data-layout-spec="בית-cta" dir="rtl">
+  <!-- Floral texture background image -->
+  <div class="index-cta-bg-image" aria-hidden="true">
+    <img loading="lazy" decoding="async" data-placeholder="index-cta-image-1" data-context="Luxurious preserved and artificial flowers arrangement — deep magenta roses, blush peonies, and dried botanicals with golden accents against a very dark near-black background. Soft, diffused studio lighting creates an ethereal glow around the petals. The mood is cinematic and editorial, evoking a high-fashion fragrance campaign. Rich textures of velvet petals and delicate dried leaves fill the frame. Suitable for a full-bleed background with a dark overlay." width="1600" height="800" src="/assets/site-index-cta-image-1.webp" alt="פרחים משומרים ומלאכותיים יפהפיים בצבעי מג" נטה="" וזהב="" על="" רקע="" כהה'="">
+  </div>
+
+  <!-- Dark overlay scrim -->
+  <div class="index-cta-overlay" aria-hidden="true"></div>
+
+  <!-- Decorative floral branch SVG (left side) -->
+  <svg class="index-cta-deco-branch" data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 220 400" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    <path d="M110,380 C110,380 105,300 115,240 C125,180 90,150 80,100 C70,50 110,20 110,20" stroke="#D9B76A" stroke-width="1.2" fill="none" opacity="0.35"></path>
+    <path d="M110,280 C110,280 80,260 60,240 C40,220 30,195 45,175" stroke="#D9B76A" stroke-width="1" fill="none" opacity="0.3"></path>
+    <path d="M112,240 C112,240 140,220 155,200 C170,180 168,155 150,140" stroke="#D9B76A" stroke-width="1" fill="none" opacity="0.3"></path>
+    <path d="M108,180 C108,180 78,165 65,145 C52,125 55,100 70,88" stroke="#D9B76A" stroke-width="1" fill="none" opacity="0.28"></path>
+    <ellipse cx="45" cy="172" rx="10" ry="14" stroke="#D9B76A" stroke-width="0.8" fill="none" opacity="0.22" transform="rotate(-25 45 172)"></ellipse>
+    <ellipse cx="152" cy="138" rx="9" ry="13" stroke="#D9B76A" stroke-width="0.8" fill="none" opacity="0.22" transform="rotate(20 152 138)"></ellipse>
+    <ellipse cx="68" cy="86" rx="8" ry="11" stroke="#D9B76A" stroke-width="0.8" fill="none" opacity="0.22" transform="rotate(-10 68 86)"></ellipse>
+    <circle cx="110" cy="20" r="7" stroke="#D9B76A" stroke-width="0.8" fill="none" opacity="0.25"></circle>
+    <path d="M105,20 C100,12 95,8 88,10 C81,12 80,20 85,24" stroke="#D9B76A" stroke-width="0.7" fill="none" opacity="0.2"></path>
+    <path d="M115,20 C120,12 125,8 132,10 C139,12 140,20 135,24" stroke="#D9B76A" stroke-width="0.7" fill="none" opacity="0.2"></path>
+  </svg>
+
+  <!-- Decorative ambient glow -->
+  <div class="index-cta-glow index-cta-glow--primary" aria-hidden="true"></div>
+  <div class="index-cta-glow index-cta-glow--gold" aria-hidden="true"></div>
+
+  <!-- Grain texture overlay -->
+  <div class="index-cta-grain" aria-hidden="true"></div>
+
+  <!-- Main content -->
+  <div class="index-cta-container">
+    <div class="index-cta-content">
+      <span class="index-cta-eyebrow">פרחים שמחזיקים לנצח</span>
+      <h2 class="index-cta-heading">מתנה שלא דועכת.<br>יופי שנשאר לנצח.</h2>
+      <p class="index-cta-body">בין אם לבית שלך, לאירוע מיוחד או למי שאוהבים — פרחים שלנו לא נובלים, לא נשרים, ולא נשכחים. צרי אווירה שתישאר לנצח עם הפרחים המשומרים והמלאכותיים היפים בעולם.</p>
+      <a href="/contact" class="index-cta-btn">צרי קשר עכשיו</a>
+    </div>
+  </div>
+</section>
+  </main>
+  
+  <footer class="site-footer" dir="rtl" aria-label="כותרת תחתונה של האתר">
+  <div class="footer-inner">
+    <div class="footer-top">
+
+      <!-- Column 1: Company Info -->
+      <div class="footer-col footer-brand">
+        <a href="/" class="footer-logo-link">
+          <img src="/assets/flowers-that-last-forever-artificial-flowers-preserved-florals-logo.webp" alt="flowers that last forever" class="logo">
+        </a>
+        <p class="footer-tagline">פרחים שנשארים לנצח —<br>יופי שלא דועך, רגעים שנשמרים.</p>
+        <div class="footer-badges">
+          <span class="badge"><i class="fas fa-truck"></i> משלוח חינם</span>
+          <span class="badge"><i class="fas fa-headset"></i> תמיכה 24/7</span>
+        </div>
+      </div>
+
+      <!-- Column 2: Quick Links -->
+      <div class="footer-col footer-links-col">
+        <h3 class="footer-heading">ניווט מהיר</h3>
+        <ul class="footer-links">
+          <li><a href="/">בית</a></li>
+          <li><a href="/about">אודות</a></li>
+          <li><a href="/occasions-styling">אירועים וסטיילינג</a></li>
+          <li><a href="/contact">צור קשר</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Contact Info -->
+      <div class="footer-col footer-contact-col">
+        <h3 class="footer-heading">יצירת קשר</h3>
+        <ul class="footer-contact">
+          <li>
+            <span class="contact-icon"><i class="fas fa-envelope"></i></span>
+            <span class="contact-text"><a href="mailto:[business_email]">[business_email]</a></span>
+          </li>
+          <li>
+            <span class="contact-icon"><i class="fas fa-phone"></i></span>
+            <span class="contact-text"><a href="tel:[business_phone]">[business_phone]</a></span>
+          </li>
+          <li><a href="/"><span class="contact-icon"><i class="fas fa-map-marker-alt"></i></span>
+            <span class="contact-text">[business_address]</span></a></li>
+        </ul>
+        <div class="footer-hours">
+          <h4 class="footer-subheading">שעות פעילות</h4>
+          <p><span>ראשון – חמישי</span><span>09:00 – 18:00</span></p>
+          <p><span>שישי</span><span>09:00 – 13:00</span></p>
+          <p><span>שבת</span><span>סגור</span></p>
+        </div>
+      </div>
+
+      <!-- Column 4: Social -->
+      <div class="footer-col footer-social-col">
+        <h3 class="footer-heading">עקבו אחרינו</h3>
+        <p class="footer-social-desc">הצטרפו לקהילת הפרחים הנצחיים שלנו ברשתות החברתיות.</p>
+        <div class="footer-social-icons">
+          
+          
+          
+        </div>
+        <div class="footer-newsletter">
+          <p class="newsletter-label">הירשמו לניוזלטר שלנו</p>
+          <form class="newsletter-form" onsubmit="return false;">
+            <input type="email" placeholder="כתובת המייל שלכם" aria-label="כתובת מייל לניוזלטר">
+            <button type="submit" aria-label="הרשמה לניוזלטר">שלח</button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Divider -->
+    <div class="footer-divider"></div>
+
+    <!-- Bottom Bar -->
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 flowers that last forever. כל הזכויות שמורות.</p>
+      <div class="footer-legal">
+        <a href="/privacy">מדיניות פרטיות</a>
+        <span class="legal-sep">|</span>
+        <a href="/terms">תנאי שימוש</a><span class="separator">|</span>
+            <a href="/return-policy" aria-label="מדיניות החזרות">
+              מדיניות החזרות
+            </a>
+        <span class="legal-sep">|</span>
+        <a href="/accessibility">נגישות</a>
+        <span class="legal-sep">|</span>
+        <a href="https://zappy5.com" target="_blank" class="zappy-attribution">נוצר באמצעות Zappy</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Decorative botanical elements -->
+  <div class="footer-deco footer-deco--1" aria-hidden="true"></div>
+  <div class="footer-deco footer-deco--2" aria-hidden="true"></div>
+</footer>
+  
+  <a href="https://wa.me/[whatsapp_handle]" class="whatsapp-float" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  
+  <div data-integration="accessibility:toolbar"></div>
+
+    <script src="/script.js"></script>
+
+    <script id="zappy-mobile-submenu-script">
+    (function() {
+      function initMobileSubmenuToggles() {
+        if (window.innerWidth > 768) {
+          document.querySelectorAll('.mobile-submenu-toggle').forEach(function(btn) { btn.remove(); });
+          document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) { menu.classList.remove('mobile-expanded'); });
+          return;
+        }
+        var items = document.querySelectorAll('.nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu)');
+        items.forEach(function(li) {
+          if (li.querySelector('.mobile-submenu-toggle')) return;
+          var submenu = li.querySelector('.sub-menu');
+          var parentLink = li.querySelector(':scope > a');
+          if (!submenu || !parentLink) return;
+          var toggleBtn = document.createElement('button');
+          toggleBtn.className = 'mobile-submenu-toggle';
+          toggleBtn.setAttribute('aria-label', 'Toggle submenu');
+          toggleBtn.setAttribute('type', 'button');
+          parentLink.insertAdjacentElement('afterend', toggleBtn);
+          toggleBtn.addEventListener('click', function(e) {
+            e.preventDefault(); e.stopPropagation();
+            document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) {
+              if (menu !== submenu) { menu.classList.remove('mobile-expanded'); var t = menu.parentElement.querySelector('.mobile-submenu-toggle'); if(t) t.classList.remove('expanded'); }
+            });
+            submenu.classList.toggle('mobile-expanded');
+            toggleBtn.classList.toggle('expanded');
+          });
+        });
+      }
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initMobileSubmenuToggles); }
+      else { initMobileSubmenuToggles(); }
+      var resizeTimer; window.addEventListener('resize', function() { clearTimeout(resizeTimer); resizeTimer = setTimeout(initMobileSubmenuToggles, 250); });
+      // Re-initialize when mobile menu becomes visible (MutationObserver)
+      var observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+          if (mutation.type === 'attributes') {
+            var target = mutation.target;
+            if (target.classList && (target.classList.contains('active') || target.classList.contains('open'))) {
+              setTimeout(initMobileSubmenuToggles, 100);
+            }
+          }
+        });
+      });
+      setTimeout(function() {
+        document.querySelectorAll('.mobile-menu, .nav-menu, #navMenu, nav').forEach(function(menu) {
+          observer.observe(menu, { attributes: true, attributeFilter: ['class', 'style'] });
+        });
+      }, 500);
+    })();
+    </script>
+
+    <script id="zappy-navbar-scroll-effect">
+    (function(){
+      var nb=document.querySelector('nav.navbar,.navbar:not(.zappy-catalog-menu)');
+      var cm=document.querySelector('.zappy-catalog-menu,#zappy-catalog-menu');
+      if(!nb)return;
+      var fb='rgba(244,231,236,0.85)';
+      var th=60;
+      var rs=getComputedStyle(document.documentElement);
+      var td=rs.getPropertyValue('--text-dark').trim()||'#1a1a1a';
+      var tl=rs.getPropertyValue('--text-light').trim()||'#ffffff';
+      var st=true?td:tl;
+      nb.style.transition='background 0.3s ease,backdrop-filter 0.3s ease,-webkit-backdrop-filter 0.3s ease,box-shadow 0.3s ease';
+      if(cm)cm.style.transition='background 0.3s ease,backdrop-filter 0.3s ease,-webkit-backdrop-filter 0.3s ease';
+      var neSel='a,.navbar-brand,.navbar-brand a,.dropdown-toggle,.mobile-toggle,.phone-header-btn,.mobile-hamburger-btn,.mobile-close-btn,.mobile-submenu-toggle,.nav-link';
+      var skipCls=['cart-link','login-link','nav-search-toggle','search-toggle'];
+      function sTC(c,clr){var els=c.querySelectorAll(neSel);for(var i=0;i<els.length;i++){var sk=false;if(els[i].closest('.sub-menu')||els[i].closest('.dropdown-menu')){sk=true;}for(var j=0;j<skipCls.length;j++){if(els[i].classList.contains(skipCls[j])){sk=true;break;}}if(!sk)els[i].style.setProperty('color',clr,'important');}}
+      function cTC(c){var els=c.querySelectorAll(neSel);for(var i=0;i<els.length;i++){if(els[i].closest('.sub-menu')||els[i].closest('.dropdown-menu'))continue;els[i].style.removeProperty('color');}}
+      function applyScrolled(){
+        nb.classList.add('scrolled');
+        if(window.innerWidth>768){
+          nb.style.setProperty('--frosted-text',st);
+          nb.style.setProperty('background-image','none','important');
+          nb.style.setProperty('background-color',fb,'important');
+          nb.style.backdropFilter='blur(12px)';nb.style.webkitBackdropFilter='blur(12px)';nb.style.boxShadow='0 2px 16px rgba(0,0,0,0.12)';
+          sTC(nb,st);
+        }
+        if(cm){cm.classList.add('scrolled');if(window.innerWidth>768){cm.style.setProperty('background',fb,'important');cm.style.setProperty('backdrop-filter','blur(12px)','important');cm.style.setProperty('-webkit-backdrop-filter','blur(12px)','important');sTC(cm,st);}}
+      }
+      function onS(){
+        if(window._zappyNavNoDarkHero) return;
+        if(window.innerWidth<=768){nb.classList.remove('scrolled');cTC(nb);if(cm){cm.classList.remove('scrolled');cTC(cm);}return;}
+        var y=window.scrollY||window.pageYOffset;
+        if(y>th){
+          nb.classList.add('scrolled');nb.style.setProperty('background-color',fb,'important');nb.style.setProperty('background-image','none','important');
+          nb.style.setProperty('--frosted-text',st);nb.style.backdropFilter='blur(12px)';nb.style.webkitBackdropFilter='blur(12px)';nb.style.boxShadow='0 2px 16px rgba(0,0,0,0.12)';
+          sTC(nb,st);
+          if(cm){cm.classList.add('scrolled');cm.style.setProperty('background',fb,'important');cm.style.setProperty('backdrop-filter','blur(12px)','important');cm.style.setProperty('-webkit-backdrop-filter','blur(12px)','important');sTC(cm,st);}
+        }else{
+          nb.classList.remove('scrolled');nb.style.setProperty('background-color','transparent','important');nb.style.removeProperty('background-image');
+          nb.style.removeProperty('--frosted-text');nb.style.backdropFilter='none';nb.style.webkitBackdropFilter='none';nb.style.boxShadow='none';
+          cTC(nb);
+          if(cm){cm.classList.remove('scrolled');cm.style.setProperty('background','transparent','important');cm.style.setProperty('backdrop-filter','none','important');cm.style.setProperty('-webkit-backdrop-filter','none','important');cTC(cm);}
+        }
+      }
+      function sLum(rv,gv,bv){rv/=255;gv/=255;bv/=255;rv=rv<=0.03928?rv/12.92:Math.pow((rv+0.055)/1.055,2.4);gv=gv<=0.03928?gv/12.92:Math.pow((gv+0.055)/1.055,2.4);bv=bv<=0.03928?bv/12.92:Math.pow((bv+0.055)/1.055,2.4);return 0.2126*rv+0.7152*gv+0.0722*bv;}
+      window.addEventListener('scroll',onS,{passive:true});
+      window.addEventListener('resize',onS,{passive:true});
+      onS();
+      var heroEl=document.querySelector('section[class*="hero"],[data-hero-type],main>section:first-child');
+      var hasDH=false;
+      if(heroEl){var hCs=getComputedStyle(heroEl);var hBI=hCs.backgroundImage;if(hBI&&hBI!=='none'){if(hBI.indexOf('url(')!==-1){var hM2=hCs.backgroundColor.match(/\d+/g);if(hM2&&hM2.length>=3){hasDH=sLum(parseInt(hM2[0]),parseInt(hM2[1]),parseInt(hM2[2]))<0.4;}else{hasDH=true;}}else if(hBI.indexOf('gradient')!==-1){var cM=hBI.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/g);if(cM&&cM.length>0){var tLm=0;for(var ci=0;ci<cM.length;ci++){var pts=cM[ci].match(/\d+/g);tLm+=sLum(parseInt(pts[0]),parseInt(pts[1]),parseInt(pts[2]));}hasDH=(tLm/cM.length)<0.4;}else{hasDH=true;}}else{hasDH=true;}}else{var hM=hCs.backgroundColor.match(/\d+/g);if(hM&&hM.length>=3){hasDH=sLum(parseInt(hM[0]),parseInt(hM[1]),parseInt(hM[2]))<0.4;}}}
+      if(!hasDH){window.removeEventListener('scroll',onS);window.removeEventListener('resize',onS);applyScrolled();window._zappyNavNoDarkHero=true;}
+    })();
+    </script>
+</body>
+</html>

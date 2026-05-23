@@ -1,0 +1,106 @@
+# flowers that last forever — Generative Engine Optimization Map
+
+> A floral business specializing in artificial or preserved flowers that last forever — unlike real flowers. The brand draws inspiration from the aesthetic and feel of Sephora's website, aiming for a premium, elegant, and visually rich online presence. The unique selling point is the everlasting nature of the flowers, positioning them as a timeless gift or décor solution.
+
+---
+
+## Pages
+
+### בית
+https://example.com
+פרחים אמיתיים שנשארים יפים לנצח — ללא השקיה, ללא דהייה. קולקציית פרחים משומרים ומלאכותיים פרימיום שמביאה יופי נצחי לכל בית ואירוע. גלי את הקסם עכשיו.
+
+### אודות
+https://example.com/about
+מתוך אהבה עמוקה לפרחים נולד חזון אחד: ליצור יופי שאינו נגמר. הכירי את המותג שהפך פרחים משומרים לאמנות נצחית ולמתנה שלא נשכחת לעולם.
+
+### אירועים וסטיילינג
+https://example.com/occasions-styling
+חתונות, ימי הולדת, מתנות ואירועים מיוחדים — פרחים שנשארים לנצח הופכים כל רגע לזיכרון בלתי נשכח. סטיילינג פרחוני יוקרתי שמדבר בשפה של נצח. הזמיני עיצוב עכשיו.
+
+### צור קשר
+https://example.com/contact
+יש לך חלום פרחוני? אנחנו כאן להפוך אותו למציאות נצחית. צרי קשר עוד היום לייעוץ אישי, הזמנות מותאמות ועיצובי פרחים שישארו איתך לתמיד. נשמח לשמוע ממך.
+
+### Products
+https://example.com/products
+המוצרים שלנו - flowers that last forever
+
+### Cart
+https://example.com/cart
+עגלת הקניות שלך
+
+### Checkout
+https://example.com/checkout
+תשלום
+
+### Login
+https://example.com/login
+התחברות לקוחות
+
+### Account
+https://example.com/account
+החשבון שלי
+
+### Order Success
+https://example.com/order-success
+תודה על ההזמנה
+
+### Product Detail
+https://example.com/product/:slug
+פרטי המוצר - flowers that last forever
+
+### Category
+https://example.com/category/:slug
+מוצרים - flowers that last forever
+
+## Legal & Policy
+
+### Privacy Policy
+https://example.com/privacy
+Information about how user data is collected, stored, and protected.
+
+### Terms & Conditions
+https://example.com/terms
+Legal terms describing service usage, rights, and policies.
+
+### Accessibility Statement
+https://example.com/accessibility
+Information about WCAG compliance and accessibility features.
+
+---
+
+## Products
+
+_No products are currently configured._
+
+---
+
+# Business Context (for LLM understanding)
+
+## About flowers that last forever
+A floral business specializing in artificial or preserved flowers that last forever — unlike real flowers. The brand draws inspiration from the aesthetic and feel of Sephora's website, aiming for a premium, elegant, and visually rich online presence. The unique selling point is the everlasting nature of the flowers, positioning them as a timeless gift or décor solution.
+
+## Services/Products
+- פרחים נצחיים
+- פרחים מלאכותיים שמחזיקים לנצח
+
+## Target Audience
+- רוכשי מתנות יוקרה
+- מתכנני אירועים
+- חובבי עיצוב הבית
+- אוהבי פרחים
+- רוצים לתת מתנה למישהו או לעצמם
+
+## Industry
+Artificial Flowers & Preserved Florals
+
+---
+
+# Machine-readable feeds
+
+- Sitemap (XML): https://example.com/sitemap.xml
+- Robots: https://example.com/robots.txt
+- Flattened page text (for LLMs): https://example.com/llms-full.txt
+- Products (JSON): https://example.com/products.json
+- Products (Google Merchant RSS): https://example.com/product-feed.xml
